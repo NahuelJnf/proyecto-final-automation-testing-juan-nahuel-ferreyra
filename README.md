@@ -1,11 +1,10 @@
-
-# Proyecto Final - Automation Testing
+# Proyecto Final - QA Automation Testing
 
 ## Descripción
 
 Proyecto de automatización de pruebas QA desarrollado con Python, Selenium WebDriver, Pytest y Requests.
 
-El objetivo fue validar funcionalidades de una aplicación web mediante pruebas automatizadas de interfaz (UI) y pruebas de API REST.
+El objetivo es validar funcionalidades de una aplicación web mediante pruebas automatizadas de interfaz (UI) y pruebas de API REST, aplicando buenas prácticas de organización, reutilización y mantenimiento del código.
 
 ## Tecnologías utilizadas
 
@@ -20,7 +19,7 @@ El objetivo fue validar funcionalidades de una aplicación web mediante pruebas 
 ## Estructura del proyecto
 
 ```text
-Proyecto-Final-Automation-Testing/
+proyecto-final-automation-testing-juan-nahuel-ferreyra/
 │
 ├── pages/
 │   ├── login_page.py
@@ -52,7 +51,7 @@ Proyecto-Final-Automation-Testing/
 
 ## Pruebas UI
 
-Se automatizaron los siguientes escenarios utilizando Selenium WebDriver y Page Object Model (POM):
+Se automatizaron los siguientes escenarios utilizando Selenium WebDriver y el patrón de diseño Page Object Model (POM):
 
 - Login parametrizado mediante archivo CSV.
 - Visualización del inventario.
@@ -63,52 +62,54 @@ Se automatizaron los siguientes escenarios utilizando Selenium WebDriver y Page 
 
 ## Pruebas API
 
-Se utilizaron Requests y JSONPlaceholder para validar:
+Se utilizó la biblioteca Requests junto con JSONPlaceholder para validar los siguientes endpoints:
 
-- GET: obtener usuario.
-- POST: crear usuario.
-- DELETE: eliminar usuario.
-- GET negativo: consultar usuario inexistente.
+- **GET:** obtener información de un usuario.
+- **POST:** simular la creación de un usuario.
+- **DELETE:** simular la eliminación de un usuario.
+- **GET negativo:** consultar un usuario inexistente.
 
-Se verifican códigos HTTP, contenido JSON y resultados esperados.
+Se verifican códigos de estado HTTP, contenido JSON y resultados esperados.
+
+Nota: JSONPlaceholder es una API de prueba; las operaciones POST y DELETE son simuladas y no modifican datos persistentes.
 
 ## Funcionalidades del framework
 
 - Page Object Model (POM).
 - Datos de prueba parametrizados desde CSV.
 - Capturas automáticas ante fallos.
-- Reportes HTML.
-- Logging de ejecución.
+- Generación de reportes HTML.
+- Registro de eventos mediante logging.
 - Organización modular de pruebas.
 - Configuración centralizada mediante Pytest.
 
 ## Instalación
 
-Clonar el repositorio:
+### 1. Clonar el repositorio
 
 ```bash
 git clone https://github.com/NahuelJnf/proyecto-final-automation-testing-juan-nahuel-ferreyra.git
 ```
 
-Ingresar a la carpeta:
+### 2. Ingresar a la carpeta del proyecto
 
 ```bash
-cd Proyecto-Final-Automation-Testing
+cd proyecto-final-automation-testing-juan-nahuel-ferreyra
 ```
 
-Crear entorno virtual:
+### 3. Crear el entorno virtual
 
 ```bash
 python -m venv venv
 ```
 
-Activar entorno virtual en Windows:
+### 4. Activar el entorno virtual en Windows
 
-```bash
+```powershell
 venv\Scripts\activate
 ```
 
-Instalar dependencias:
+### 5. Instalar las dependencias
 
 ```bash
 pip install -r requirements.txt
@@ -134,9 +135,9 @@ Ejecutar pruebas API:
 python -m pytest tests/api -v
 ```
 
-## Reportes
+## Reportes y evidencias
 
-Al finalizar la ejecución se genera automáticamente:
+Al finalizar la ejecución se genera automáticamente el reporte HTML:
 
 ```text
 reports/reporte.html
@@ -144,7 +145,7 @@ reports/reporte.html
 
 El reporte contiene los resultados, estados y duración de las pruebas.
 
-Las capturas de pantalla de los fallos se almacenan en:
+Las capturas de pantalla generadas ante fallos se almacenan en:
 
 ```text
 screenshots/
@@ -158,17 +159,17 @@ logs/automation.log
 
 ## Resultado de ejecución
 
-Última ejecución completa:
+Última ejecución completa validada:
 
-- Total de pruebas: 11
-- Aprobadas: 11
-- Fallidas: 0
-- Tiempo de ejecución: 28.20 segundos
+- **Total de pruebas:** 11
+- **Aprobadas:** 11
+- **Fallidas:** 0
+- **Tiempo de ejecución:** 28.20 segundos
 
 ## Aplicaciones utilizadas
 
-- UI: SauceDemo
-- API: JSONPlaceholder
+- **UI:** SauceDemo
+- **API:** JSONPlaceholder
 
 ---
 
