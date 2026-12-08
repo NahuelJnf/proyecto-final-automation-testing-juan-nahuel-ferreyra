@@ -1,4 +1,6 @@
-username,password,expected
+﻿username,password,expected
 standard_user,secret_sauce,success
 standard_user,password_incorrecta,Username and password do not match any user in this service
 ,secret_sauce,Username is required
+standard_user,,Password is required
+usuario_inexistente,secret_sauce,Username and password do not match any user in this service

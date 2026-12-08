@@ -11,6 +11,7 @@ class InventoryPage:
     CART_BADGE = (By.CLASS_NAME, "shopping_cart_badge")
     CART_BUTTON = (By.CLASS_NAME, "shopping_cart_link")
     ADD_BUTTONS = (By.CSS_SELECTOR, ".inventory_item button")
+    CART_LIST = (By.CLASS_NAME, "cart_list")
 
     def __init__(self, driver):
         self.driver = driver
@@ -29,10 +30,14 @@ class InventoryPage:
         return len(self.driver.find_elements(*self.PRODUCTS))
 
     def add_first_product_to_cart(self):
-        botones = self.wait.until(
-            EC.presence_of_all_elements_located(self.ADD_BUTTONS)
+        boton = self.wait.until(
+            EC.element_to_be_clickable(self.ADD_BUTTONS)
         )
-        botones[0].click()
+        boton.click()
+
+        self.wait.until(
+            EC.visibility_of_element_located(self.CART_BADGE)
+        )
 
     def get_cart_count(self):
         badges = self.driver.find_elements(*self.CART_BADGE)
@@ -43,4 +48,10 @@ class InventoryPage:
         return 0
 
     def open_cart(self):
-        self.driver.find_element(*self.CART_BUTTON).click()
+        self.wait.until(
+            EC.element_to_be_clickable(self.CART_BUTTON)
+        ).click()
+
+        self.wait.until(
+            EC.presence_of_element_located(self.CART_LIST)
+        )

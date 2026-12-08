@@ -1,3 +1,4 @@
+
 # Proyecto Final - QA Automation Testing
 
 ## Descripción
@@ -8,7 +9,7 @@ El objetivo es validar funcionalidades de una aplicación web mediante pruebas a
 
 ## Tecnologías utilizadas
 
-- Python
+- Python 3
 - Selenium WebDriver
 - Pytest
 - Requests
@@ -46,23 +47,52 @@ proyecto-final-automation-testing-juan-nahuel-ferreyra/
 ├── conftest.py
 ├── pytest.ini
 ├── requirements.txt
+├── .gitignore
 └── README.md
 ```
 
+## Arquitectura y organización
+
+El proyecto utiliza el patrón Page Object Model (POM) para separar la lógica de interacción con la aplicación de los casos de prueba.
+
+Cada clase representa una página o sección funcional:
+
+- `LoginPage`: gestiona el inicio de sesión y los mensajes de error.
+- `InventoryPage`: gestiona el inventario y las operaciones de agregar productos al carrito.
+- `CartPage`: gestiona los productos del carrito y el inicio del checkout.
+- `CheckoutPage`: gestiona los datos de compra y la confirmación del pedido.
+
+Esta organización permite reutilizar métodos, centralizar localizadores y facilitar el mantenimiento de las pruebas.
+
 ## Pruebas UI
 
-Se automatizaron los siguientes escenarios utilizando Selenium WebDriver y el patrón de diseño Page Object Model (POM):
+Se automatizaron los siguientes escenarios utilizando Selenium WebDriver:
 
-- Login parametrizado mediante archivo CSV.
-- Visualización del inventario.
-- Agregar productos al carrito.
-- Quitar productos del carrito.
+### Inicio de sesión
+
+Se implementó parametrización mediante un archivo CSV con cinco escenarios:
+
+1. Inicio de sesión exitoso.
+2. Contraseña incorrecta.
+3. Usuario vacío.
+4. Contraseña vacía.
+5. Usuario inexistente.
+
+### Inventario y compra
+
+También se implementaron pruebas para:
+
+- Visualizar el inventario.
+- Verificar la cantidad de productos disponibles.
+- Agregar un producto al carrito.
+- Quitar un producto del carrito.
 - Completar el proceso de compra.
-- Validación de escenarios positivos y negativos de inicio de sesión.
+
+Las pruebas utilizan esperas explícitas de Selenium para sincronizar las interacciones con los elementos de la página.
 
 ## Pruebas API
 
-Se utilizó la biblioteca Requests junto con JSONPlaceholder para validar los siguientes endpoints:
+Se utilizó la biblioteca Requests junto con JSONPlaceholder para validar cuatro escenarios:
 
 - **GET:** obtener información de un usuario.
 - **POST:** simular la creación de un usuario.
@@ -71,14 +101,16 @@ Se utilizó la biblioteca Requests junto con JSONPlaceholder para validar los si
 
 Se verifican códigos de estado HTTP, contenido JSON y resultados esperados.
 
-Nota: JSONPlaceholder es una API de prueba; las operaciones POST y DELETE son simuladas y no modifican datos persistentes.
+Nota: JSONPlaceholder es una API de prueba. Las operaciones POST y DELETE simulan las respuestas correspondientes y no modifican datos persistentes.
 
 ## Funcionalidades del framework
 
 - Page Object Model (POM).
 - Datos de prueba parametrizados desde CSV.
+- Fixtures de Pytest para la gestión del navegador.
+- Esperas explícitas con WebDriverWait.
 - Capturas automáticas ante fallos.
-- Generación de reportes HTML.
+- Inclusión de evidencias en el reporte HTML.
 - Registro de eventos mediante logging.
 - Organización modular de pruebas.
 - Configuración centralizada mediante Pytest.
@@ -112,7 +144,7 @@ venv\Scripts\activate
 ### 5. Instalar las dependencias
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 ## Ejecución de pruebas
@@ -120,16 +152,16 @@ pip install -r requirements.txt
 Ejecutar toda la suite:
 
 ```bash
-python -m pytest -v
+python -m pytest
 ```
 
-Ejecutar pruebas UI:
+Ejecutar solamente las pruebas UI:
 
 ```bash
 python -m pytest tests/ui -v
 ```
 
-Ejecutar pruebas API:
+Ejecutar solamente las pruebas API:
 
 ```bash
 python -m pytest tests/api -v
@@ -137,7 +169,7 @@ python -m pytest tests/api -v
 
 ## Reportes y evidencias
 
-Al finalizar la ejecución se genera automáticamente el reporte HTML:
+Al ejecutar la suite se genera automáticamente un reporte HTML en:
 
 ```text
 reports/reporte.html
@@ -145,11 +177,13 @@ reports/reporte.html
 
 El reporte contiene los resultados, estados y duración de las pruebas.
 
-Las capturas de pantalla generadas ante fallos se almacenan en:
+Cuando una prueba UI falla, el framework intenta guardar una captura de pantalla en:
 
 ```text
 screenshots/
 ```
+
+Las evidencias también se incorporan al reporte HTML cuando pueden obtenerse correctamente.
 
 Los registros de ejecución se almacenan en:
 
@@ -161,10 +195,12 @@ logs/automation.log
 
 Última ejecución completa validada:
 
-- **Total de pruebas:** 11
-- **Aprobadas:** 11
+- **Total de pruebas:** 13
+- **Aprobadas:** 13
 - **Fallidas:** 0
-- **Tiempo de ejecución:** 28.20 segundos
+- **Tiempo de ejecución:** 34 segundos
+
+Este resultado corresponde a una ejecución local y puede variar según el entorno y las condiciones de ejecución.
 
 ## Aplicaciones utilizadas
 

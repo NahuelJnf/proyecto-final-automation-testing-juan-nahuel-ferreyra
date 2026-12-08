@@ -10,6 +10,11 @@ from pathlib import Path
 from datetime import datetime
 
 
+# Crear carpetas necesarias
+Path("reports").mkdir(parents=True, exist_ok=True)
+Path("screenshots").mkdir(parents=True, exist_ok=True)
+
+
 @pytest.fixture
 def driver():
 
@@ -42,7 +47,7 @@ def pytest_runtest_makereport(item, call):
 
             try:
                 carpeta = Path("screenshots")
-                carpeta.mkdir(exist_ok=True)
+                carpeta.mkdir(parents=True, exist_ok=True)
 
                 fecha = datetime.now().strftime("%Y%m%d_%H%M%S")
                 nombre_prueba = item.name.replace("[", "_").replace("]", "")

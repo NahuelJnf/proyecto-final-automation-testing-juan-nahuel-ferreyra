@@ -13,17 +13,28 @@ from utils.logger import obtener_logger
 logger = obtener_logger(__name__)
 
 
+
 def leer_datos_login():
 
     ruta = Path(__file__).resolve().parents[2] / "test_data" / "login_data.csv"
 
-    with open(ruta, newline="", encoding="utf-8") as archivo:
+    with open(ruta, newline="", encoding="utf-8-sig") as archivo:
         lector = csv.DictReader(archivo)
 
         return [
             (fila["username"], fila["password"], fila["expected"])
             for fila in lector
         ]
+
+
+@pytest.fixture
+def usuario_logueado(driver):
+
+    login_page = LoginPage(driver)
+    login_page.open()
+    login_page.login("standard_user", "secret_sauce")
+
+    return driver
 
 
 @pytest.mark.parametrize(
@@ -45,15 +56,11 @@ def test_login_parametrizado(driver, username, password, expected):
         assert expected in mensaje
 
 
-def test_visualizar_inventario(driver):
+def test_visualizar_inventario(usuario_logueado):
 
     logger.info("Iniciando prueba de visualización del inventario")
 
-    login_page = LoginPage(driver)
-    login_page.open()
-    login_page.login("standard_user", "secret_sauce")
-
-    inventory_page = InventoryPage(driver)
+    inventory_page = InventoryPage(usuario_logueado)
 
     assert inventory_page.get_title() == "Products"
     logger.info("Título del inventario verificado correctamente")
@@ -62,54 +69,42 @@ def test_visualizar_inventario(driver):
     logger.info("Se verificaron los 6 productos del inventario")
 
 
-def test_agregar_producto_al_carrito(driver):
+def test_agregar_producto_al_carrito(usuario_logueado):
 
-    login_page = LoginPage(driver)
-    login_page.open()
-    login_page.login("standard_user", "secret_sauce")
-
-    inventory_page = InventoryPage(driver)
+    inventory_page = InventoryPage(usuario_logueado)
     inventory_page.add_first_product_to_cart()
 
     assert inventory_page.get_cart_count() == 1
 
 
-def test_quitar_producto_del_carrito(driver):
+def test_quitar_producto_del_carrito(usuario_logueado):
 
-    login_page = LoginPage(driver)
-    login_page.open()
-    login_page.login("standard_user", "secret_sauce")
-
-    inventory_page = InventoryPage(driver)
+    inventory_page = InventoryPage(usuario_logueado)
     inventory_page.add_first_product_to_cart()
     inventory_page.open_cart()
 
-    cart_page = CartPage(driver)
+    cart_page = CartPage(usuario_logueado)
 
     assert cart_page.get_products_count() == 1
 
     cart_page.remove_first_product()
 
-    assert len(driver.find_elements(*CartPage.CART_ITEMS)) == 0
+    assert cart_page.get_products_count() == 0
 
 
-def test_completar_compra(driver):
+def test_completar_compra(usuario_logueado):
 
-    login_page = LoginPage(driver)
-    login_page.open()
-    login_page.login("standard_user", "secret_sauce")
-
-    inventory_page = InventoryPage(driver)
+    inventory_page = InventoryPage(usuario_logueado)
     inventory_page.add_first_product_to_cart()
     inventory_page.open_cart()
 
-    cart_page = CartPage(driver)
+    cart_page = CartPage(usuario_logueado)
 
     assert cart_page.get_products_count() == 1
 
     cart_page.proceed_to_checkout()
 
-    checkout_page = CheckoutPage(driver)
+    checkout_page = CheckoutPage(usuario_logueado)
 
     checkout_page.fill_information(
         "Juan",
@@ -118,6 +113,9 @@ def test_completar_compra(driver):
     )
 
     checkout_page.continue_checkout()
+
+    assert checkout_page.get_overview_title() == "Checkout: Overview"
+
     checkout_page.finish_checkout()
 
     mensaje = checkout_page.get_confirmation_message()

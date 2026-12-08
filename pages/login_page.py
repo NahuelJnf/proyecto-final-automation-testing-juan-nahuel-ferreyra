@@ -1,11 +1,13 @@
+
 from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
 
 
 class LoginPage:
 
     URL = "https://www.saucedemo.com/"
 
-    # Localizadores
     USERNAME = (By.ID, "user-name")
     PASSWORD = (By.ID, "password")
     LOGIN_BUTTON = (By.ID, "login-button")
@@ -13,14 +15,29 @@ class LoginPage:
 
     def __init__(self, driver):
         self.driver = driver
+        self.wait = WebDriverWait(driver, 10)
 
     def open(self):
         self.driver.get(self.URL)
 
     def login(self, username, password):
-        self.driver.find_element(*self.USERNAME).send_keys(username)
-        self.driver.find_element(*self.PASSWORD).send_keys(password)
-        self.driver.find_element(*self.LOGIN_BUTTON).click()
+
+        self.wait.until(
+            EC.visibility_of_element_located(self.USERNAME)
+        ).send_keys(username)
+
+        self.wait.until(
+            EC.visibility_of_element_located(self.PASSWORD)
+        ).send_keys(password)
+
+        self.wait.until(
+            EC.element_to_be_clickable(self.LOGIN_BUTTON)
+        ).click()
 
     def get_error_message(self):
-        return self.driver.find_element(*self.ERROR_MESSAGE).text
+
+        elemento = self.wait.until(
+            EC.visibility_of_element_located(self.ERROR_MESSAGE)
+        )
+
+        return elemento.text
