@@ -87,7 +87,7 @@ Se verifican códigos HTTP, contenido JSON y resultados esperados.
 Clonar el repositorio:
 
 ```bash
-git clone URL_DEL_REPOSITORIO
+git clone https://github.com/NahuelJnf/proyecto-final-automation-testing-juan-nahuel-ferreyra.git
 ```
 
 Ingresar a la carpeta:
