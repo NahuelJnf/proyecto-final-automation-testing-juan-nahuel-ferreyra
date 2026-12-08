@@ -198,7 +198,7 @@ logs/automation.log
 - **Total de pruebas:** 13
 - **Aprobadas:** 13
 - **Fallidas:** 0
-- **Tiempo de ejecución:** 34 segundos
+- **Tiempo de ejecución:** 36 segundos
 
 Este resultado corresponde a una ejecución local y puede variar según el entorno y las condiciones de ejecución.
 
