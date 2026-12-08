@@ -1,0 +1,26 @@
+
+# Entorno virtual
+venv/
+.venv/
+
+# Archivos de Python
+__pycache__/
+*.py[cod]
+
+# Caché de Pytest
+.pytest_cache/
+
+# Reportes generados
+reports/*.html
+
+# Capturas generadas
+screenshots/*.png
+
+# Logs generados
+logs/*.log
+
+# Configuración local
+.env
+
+# Archivos temporales de VS Code
+.vscode/
